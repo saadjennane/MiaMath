@@ -80,10 +80,6 @@ export default function ProblemSolver({ problem, childId }: Props) {
         timestamp: new Date().toISOString(),
       };
       setFeedbackHistory(prev => [...prev, feedbackEntry]);
-
-      if (analysis.can_unlock_result) {
-        setPhase('answer');
-      }
     } catch (error) {
       console.error('Analysis error:', error);
     } finally {
@@ -194,16 +190,6 @@ export default function ProblemSolver({ problem, childId }: Props) {
               <p className="text-xs text-slate-400 mb-1">Tu as dit :</p>
               <p className="text-sm text-slate-700 italic">"{transcript}"</p>
             </div>
-
-            {/* Analyze button or feedback */}
-            {!feedback && !isAnalyzing && (
-              <button
-                onClick={analyzeReasoning}
-                className="w-full py-4 bg-indigo-500 text-white text-lg font-bold rounded-2xl shadow-lg shadow-indigo-200 active:bg-indigo-600 transition-colors touch-target"
-              >
-                Vérifier mon raisonnement
-              </button>
-            )}
 
             {isAnalyzing && (
               <div className="flex flex-col items-center gap-3 py-6">
