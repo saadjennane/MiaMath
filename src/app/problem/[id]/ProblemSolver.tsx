@@ -41,12 +41,16 @@ export default function ProblemSolver({ problem, childId }: Props) {
     if (text) {
       setTranscript(text);
       setPhase('feedback');
+      // Auto-trigger analysis
+      analyzeReasoningWithTranscript(text);
     }
   };
 
-  const analyzeReasoning = async () => {
-    if (!transcript) return;
+  const analyzeReasoningWithTranscript = async (transcriptText?: string) => {
+    const text = transcriptText || transcript;
+    if (!text) return;
     setIsAnalyzing(true);
+    setFeedback(null);
     const currentTry = tryNumber + 1;
     setTryNumber(currentTry);
 
@@ -60,7 +64,7 @@ export default function ProblemSolver({ problem, childId }: Props) {
           distracting_numbers: problem.distracting_numbers,
           operation_type: problem.operation_type,
           expected_reasoning: problem.expected_reasoning,
-          child_transcript: transcript,
+          child_transcript: text,
           try_number: currentTry,
         }),
       });
@@ -86,6 +90,8 @@ export default function ProblemSolver({ problem, childId }: Props) {
       setIsAnalyzing(false);
     }
   };
+
+  const analyzeReasoning = () => analyzeReasoningWithTranscript();
 
   const handleAnswer = async (answer: number) => {
     const duration = Math.floor((Date.now() - startTimeRef.current) / 1000);
